@@ -58,8 +58,6 @@ NUM_FEATURES = [
     "in_paint_rect",
     "player_prior_fg_pct",
     "player_zone_prior_fg_pct",
-    "in_game_prior_fga",
-    "in_game_prior_fg_pct",
 ]
 
 CAT_FEATURES = [
@@ -265,9 +263,8 @@ def save_evaluation_plots(
         "pre_shot_score_diff",
         "player_prior_fg_pct",
         "player_zone_prior_fg_pct",
-        "in_game_prior_fga",
     ]
-    labels = ["Radius (ft)", "Angle (deg)", "Sec Left", "Score Diff", "Career FG%", "Zone FG%", "In-Game FGA"]
+    labels = ["Radius (ft)", "Angle (deg)", "Sec Left", "Score Diff", "Career FG%", "Zone FG%"]
     corr = train_df[heat_cols].corr()
     corr.index, corr.columns = labels, labels
     sns.heatmap(
